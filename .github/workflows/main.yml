@@ -28,6 +28,7 @@ jobs:
     runs-on: macos-latest
     steps:
       - name: Xcode Setup
+        uses: maxim-lobanov/setup-xcode@v1
         with:
           xcode-version: '27.0'
 
@@ -37,9 +38,6 @@ jobs:
           xcode-select -p
           ls /Applications | grep -i xcode
           ls $(xcode-select -p)/Platforms/iPhoneOS.platform/Developer/SDKs/
-        uses: maxim-lobanov/setup-xcode@v1
-        with:
-          xcode-version: '27.0'
 
       - name: Checkout
         uses: actions/checkout@main
