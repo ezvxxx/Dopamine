@@ -28,9 +28,18 @@ jobs:
     runs-on: macos-latest
     steps:
       - name: Xcode Setup
+        with:
+          xcode-version: '27.0'
+
+      - name: Check Xcode and SDKs
+        run: |
+          xcodebuild -version
+          xcode-select -p
+          ls /Applications | grep -i xcode
+          ls $(xcode-select -p)/Platforms/iPhoneOS.platform/Developer/SDKs/
         uses: maxim-lobanov/setup-xcode@v1
         with:
-          xcode-version: latest-stable
+          xcode-version: '27.0'
 
       - name: Checkout
         uses: actions/checkout@main
@@ -40,7 +49,7 @@ jobs:
       - name: Install Procursus
         uses: dhinakg/procursus-action@main
         with:
-          packages: ldid findutils sed coreutils make
+          packages: ldid findutils sed coreutils make dpkg dpkg
 
       - name: Install better GNU Make
         run: |
